@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+</head>
+<body>
+    <h1>Track Data</h1>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Danceability</th>
+            <th>Energy</th>
+            <th>Tempo</th>
+        </tr>
+        {% for track in tracks %}
+        <tr>
+            <td>{{ track[0] }}</td>
+            <td>{{ track[1] }}</td>
+            <td>{{ track[2] }}</td>
+            <td>{{ track[3] }}</td>
+            <td>{{ track[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Visualizations</h2>
+    <div>
+        <canvas id="scatterChart" width="400" height="200"></canvas>
+    </div>
+    <div>
+        <canvas id="histogramChart" width="400" height="200"></canvas>
+    </div>
+
+
+    <a href="/">Back to Home</a>
+</body>
+</html>
